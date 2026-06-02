@@ -1,0 +1,112 @@
+:root {
+    --sidebar: #203447;
+    --accent: #0f766e;
+    --surface: #f5f7fb;
+    --line: #d9e0e8;
+}
+
+body {
+    background: var(--surface);
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+}
+
+.app-sidebar {
+    width: 245px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    color: #fff;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+}
+
+.brand {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 22px;
+}
+
+.app-sidebar .nav-link {
+    color: rgba(255, 255, 255, .84);
+    border-radius: 6px;
+    padding: 9px 10px;
+}
+
+.app-sidebar .nav-link:hover,
+.app-sidebar .nav-link:focus {
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+}
+
+.sidebar-user {
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    margin-top: 22px;
+    padding-top: 16px;
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.metric {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.metric strong {
+    font-size: 1.9rem;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.auth-card {
+    width: min(460px, 100%);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.table img.avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #e7edf3;
+}
+
+@media (max-width: 900px) {
+    .app-shell {
+        display: block;
+    }
+
+    .app-sidebar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+    }
+}
+

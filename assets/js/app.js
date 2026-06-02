@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const autoModals = Array.from(document.querySelectorAll('[data-auto-show-modal]'));
+    showModalQueue(autoModals);
+
     document.querySelectorAll('[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (event) => {
-            if (!window.confirm(form.dataset.confirm || 'Are you sure?')) {
-                event.preventDefault();
-            }
+            event.preventDefault();
+            showConfirmModal(form.dataset.confirm || 'Are you sure?', () => form.submit());
         });
     });
 
@@ -62,3 +64,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+function showModalQueue(modalElements, index = 0) {
+    const modalElement = modalElements[index];
+    if (!modalElement) return;
+
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    modalElement.addEventListener('hidden.bs.modal', () => showModalQueue(modalElements, index + 1), { once: true });
+    modal.show();
+}
+
+function showConfirmModal(message, onConfirm) {
+    let modalElement = document.getElementById('confirm-action-modal');
+
+    if (!modalElement) {
+        modalElement = document.createElement('div');
+        modalElement.className = 'modal fade app-modal app-modal--danger';
+        modalElement.id = 'confirm-action-modal';
+        modalElement.tabIndex = -1;
+        modalElement.setAttribute('aria-hidden', 'true');
+        modalElement.innerHTML = `
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="modal-title-wrap">
+                            <span class="modal-status-icon"><i class="bi bi-trash3"></i></span>
+                            <h1 class="modal-title fs-5">Confirm Action</h1>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-outline-danger" data-confirm-submit>Delete</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalElement);
+    }
+
+    modalElement.querySelector('.modal-body').textContent = message;
+    const confirmButton = modalElement.querySelector('[data-confirm-submit]');
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    confirmButton.onclick = () => {
+        modal.hide();
+        onConfirm();
+    };
+
+    modal.show();
+}

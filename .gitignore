@@ -1,0 +1,4 @@
+*.md
+*.pdf
+assets/uploads/*
+!assets/uploads/.gitkeep

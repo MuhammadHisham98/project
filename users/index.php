@@ -31,7 +31,7 @@ if (is_post()) {
             $status = $_POST['status'] ?? 'active';
             $password = $_POST['password'] ?? '';
 
-            if ($name === '' || $username === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !in_array($role, ['admin', 'user'], true) || !in_array($status, ['active', 'inactive'], true)) {
+            if ($name === '' || $username === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !in_array($role, ['admin', 'teacher', 'user'], true) || !in_array($status, ['active', 'inactive'], true)) {
                 throw new RuntimeException('Please enter valid user details.');
             }
 
@@ -88,6 +88,7 @@ require __DIR__ . '/../includes/header.php';
                 <label class="form-label">Role</label>
                 <select class="form-select mb-3" name="role">
                     <option value="user" <?= selected($edit['role'] ?? 'user', 'user') ?>>User</option>
+                    <option value="teacher" <?= selected($edit['role'] ?? '', 'teacher') ?>>Teacher</option>
                     <option value="admin" <?= selected($edit['role'] ?? '', 'admin') ?>>Admin</option>
                 </select>
                 <label class="form-label">Status</label>
@@ -129,4 +130,3 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-

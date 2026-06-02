@@ -24,13 +24,14 @@ CREATE TABLE users (
   username VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(100) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+  role ENUM('admin', 'teacher', 'user') NOT NULL DEFAULT 'user',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
 CREATE TABLE teachers (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL UNIQUE,
   full_name VARCHAR(150) NOT NULL,
   email VARCHAR(100) NOT NULL UNIQUE,
   phone VARCHAR(30) NOT NULL,
@@ -38,7 +39,10 @@ CREATE TABLE teachers (
   hire_date DATE NOT NULL,
   photo VARCHAR(255) NULL,
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_teachers_user
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE classes (
@@ -148,11 +152,13 @@ CREATE TABLE activity_logs (
 
 INSERT INTO users (name, username, email, password_hash, role, status) VALUES
 ('Administrator', 'admin', 'admin@example.com', '$2y$12$FnGWXOWCgmBJg1kRnFjJPO7Ox9ZPd8s4pIhRo1SMPi7BAVuTGX3py', 'admin', 'active'),
-('Demo User', 'user', 'user@example.com', '$2y$12$C8ZRAyNt8bnRrGTqWxJJZ.ddOAsUUcQJUsJTjI94m66fZfMVfbvlC', 'user', 'active');
+('Demo User', 'user', 'user@example.com', '$2y$12$C8ZRAyNt8bnRrGTqWxJJZ.ddOAsUUcQJUsJTjI94m66fZfMVfbvlC', 'user', 'active'),
+('Mona Ali', 'mona.teacher', 'mona.ali@example.com', '$2y$12$KY1YSGhIwvgEiroah3ckYu/vC8glcBIlNpoewX6hEALJYZdG0JHNC', 'teacher', 'active'),
+('Omar Hassan', 'omar.teacher', 'omar.hassan@example.com', '$2y$12$7uZDN8mII3Qv/lGrxuYE3OEc.pWEcW05XevzJqWqJANGGH1c2JEoq', 'teacher', 'active');
 
-INSERT INTO teachers (full_name, email, phone, specialization, hire_date, status) VALUES
-('Mona Ali', 'mona.ali@example.com', '0500000001', 'Mathematics', '2023-09-01', 'active'),
-('Omar Hassan', 'omar.hassan@example.com', '0500000002', 'English', '2022-09-01', 'active');
+INSERT INTO teachers (user_id, full_name, email, phone, specialization, hire_date, status) VALUES
+(3, 'Mona Ali', 'mona.ali@example.com', '0500000001', 'Mathematics', '2023-09-01', 'active'),
+(4, 'Omar Hassan', 'omar.hassan@example.com', '0500000002', 'English', '2022-09-01', 'active');
 
 INSERT INTO classes (teacher_id, class_name, grade_level, academic_year) VALUES
 (1, 'Grade 10 A', 'Grade 10', '2025-2026'),

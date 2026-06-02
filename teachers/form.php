@@ -8,6 +8,17 @@
         <label class="form-label">Email</label>
         <input class="form-control" name="email" type="email" value="<?= e($teacher['email'] ?? '') ?>" required>
     </div>
+    <div class="col-md-6">
+        <label class="form-label">Login username</label>
+        <input class="form-control" name="username" value="<?= e($teacher['username'] ?? '') ?>" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Login password <?= !empty($teacher['id']) ? '(leave blank to keep current)' : '' ?></label>
+        <div class="input-group">
+            <input class="form-control" id="teacher-password" name="password" type="password" <?= empty($teacher['id']) ? 'required minlength="6"' : '' ?>>
+            <button class="btn btn-outline-secondary" type="button" data-toggle-password="#teacher-password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+        </div>
+    </div>
     <div class="col-md-4">
         <label class="form-label">Phone</label>
         <input class="form-control" name="phone" value="<?= e($teacher['phone'] ?? '') ?>" required>

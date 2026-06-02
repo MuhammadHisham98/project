@@ -32,8 +32,7 @@
         <input class="form-control" type="file" name="photo" accept="image/png,image/jpeg,image/webp" data-preview-input="#teacher-preview">
     </div>
     <div class="col-12">
-        <img id="teacher-preview" class="avatar" src="<?= e(url($teacher['photo'] ?? 'assets/uploads/.gitkeep')) ?>" alt="">
+        <img id="teacher-preview" class="avatar" src="<?= e(url($teacher['photo'] ?? 'assets/img/default-avatar.svg')) ?>" alt="">
     </div>
 </div>
 <hr>
-

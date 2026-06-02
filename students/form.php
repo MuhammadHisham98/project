@@ -49,10 +49,9 @@
         <input class="form-control" type="file" name="photo" accept="image/png,image/jpeg,image/webp" data-preview-input="#student-preview">
     </div>
     <div class="col-12">
-        <img id="student-preview" class="avatar mb-2" src="<?= e(url($student['photo'] ?? 'assets/uploads/.gitkeep')) ?>" alt="">
+        <img id="student-preview" class="avatar mb-2" src="<?= e(url($student['photo'] ?? 'assets/img/default-avatar.svg')) ?>" alt="">
         <label class="form-label">Address</label>
         <textarea class="form-control" name="address" rows="3"><?= e($student['address'] ?? '') ?></textarea>
     </div>
 </div>
 <hr>
-

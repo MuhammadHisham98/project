@@ -31,7 +31,7 @@ require __DIR__ . '/../includes/header.php';
 <div class="row g-3">
     <div class="col-lg-4">
         <section class="panel">
-            <img class="img-fluid rounded mb-3" src="<?= e(url($student['photo'] ?: 'assets/uploads/.gitkeep')) ?>" alt="">
+            <img class="img-fluid rounded mb-3" src="<?= e(url($student['photo'] ?: 'assets/img/default-avatar.svg')) ?>" alt="">
             <dl>
                 <dt>Student number</dt><dd><?= e($student['student_number']) ?></dd>
                 <dt>Class</dt><dd><?= e($student['class_name']) ?></dd>
@@ -65,4 +65,3 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-

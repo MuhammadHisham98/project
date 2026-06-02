@@ -6,10 +6,14 @@ require_login();
 if (is_post() && ($_POST['action'] ?? '') === 'delete') {
     require_admin();
     $id = (int) ($_POST['id'] ?? 0);
-    $stmt = $pdo->prepare('DELETE FROM teachers WHERE id = ?');
-    $stmt->execute([$id]);
-    log_activity($pdo, 'delete_teacher', 'teachers', $id, 'Deleted teacher record.');
-    flash('success', 'Teacher deleted.');
+    try {
+        $stmt = $pdo->prepare('DELETE FROM teachers WHERE id = ?');
+        $stmt->execute([$id]);
+        log_activity($pdo, 'delete_teacher', 'teachers', $id, 'Deleted teacher record.');
+        flash('success', 'Teacher deleted.');
+    } catch (PDOException $error) {
+        flash('danger', 'Teacher cannot be deleted because it is used by another record.');
+    }
     redirect('teachers/');
 }
 
@@ -29,7 +33,7 @@ require __DIR__ . '/../includes/header.php';
             <tbody>
             <?php foreach ($teachers as $teacher): ?>
                 <tr>
-                    <td><img class="avatar" src="<?= e(url($teacher['photo'] ?: 'assets/uploads/.gitkeep')) ?>" alt=""></td>
+                    <td><img class="avatar" src="<?= e(url($teacher['photo'] ?: 'assets/img/default-avatar.svg')) ?>" alt=""></td>
                     <td><?= e($teacher['full_name']) ?></td>
                     <td><?= e($teacher['email']) ?></td>
                     <td><?= e($teacher['phone']) ?></td>
@@ -52,4 +56,3 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-

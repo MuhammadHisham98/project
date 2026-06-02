@@ -6,16 +6,16 @@ require_login();
 $pageTitle = 'Dashboard';
 
 $metrics = [
-    'Students' => 'students',
-    'Teachers' => 'teachers',
-    'Classes' => 'classes',
-    'Subjects' => 'subjects',
-    'Users' => 'users',
+    'Students' => ['table' => 'students', 'icon' => 'bi-people'],
+    'Teachers' => ['table' => 'teachers', 'icon' => 'bi-person-workspace'],
+    'Classes' => ['table' => 'classes', 'icon' => 'bi-building'],
+    'Subjects' => ['table' => 'subjects', 'icon' => 'bi-journal-bookmark'],
+    'Users' => ['table' => 'users', 'icon' => 'bi-person-gear'],
 ];
 
 $counts = [];
-foreach ($metrics as $label => $table) {
-    $counts[$label] = (int) $pdo->query("SELECT COUNT(*) FROM {$table}")->fetchColumn();
+foreach ($metrics as $label => $metric) {
+    $counts[$label] = (int) $pdo->query("SELECT COUNT(*) FROM {$metric['table']}")->fetchColumn();
 }
 
 $logs = $pdo->query('
@@ -35,12 +35,23 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
+<section class="hero-card mb-4">
+    <div>
+        <span class="hero-card__eyebrow">Admin Workspace</span>
+        <h2 class="hero-card__title">Midnight Academy</h2>
+        <p class="hero-card__text">Manage students, teachers, attendance, and school records from one dashboard.</p>
+    </div>
+    <div class="hero-card__icon"><i class="bi bi-mortarboard"></i></div>
+</section>
+
 <div class="row g-3 mb-4">
     <?php foreach ($counts as $label => $count): ?>
         <div class="col-12 col-sm-6 col-xl">
             <div class="metric">
+                <span class="metric-icon"><i class="bi <?= e($metrics[$label]['icon']) ?>"></i></span>
                 <span class="text-muted"><?= e($label) ?></span>
                 <strong class="d-block"><?= e((string) $count) ?></strong>
+                <small>Current records</small>
             </div>
         </div>
     <?php endforeach; ?>
@@ -81,12 +92,11 @@ require __DIR__ . '/includes/header.php';
         <section class="panel">
             <h2 class="h5 mb-3">Quick Links</h2>
             <div class="d-grid gap-2">
-                <a class="btn btn-outline-primary" href="<?= e(url('students/create.php')) ?>">Add Student</a>
-                <a class="btn btn-outline-primary" href="<?= e(url('teachers/create.php')) ?>">Add Teacher</a>
-                <a class="btn btn-outline-primary" href="<?= e(url('attendance/create.php')) ?>">Record Attendance</a>
+                <a class="btn btn-outline-primary" href="<?= e(url('students/create.php')) ?>"><i class="bi bi-person-plus me-2"></i>Add Student</a>
+                <a class="btn btn-outline-primary" href="<?= e(url('teachers/create.php')) ?>"><i class="bi bi-person-workspace me-2"></i>Add Teacher</a>
+                <a class="btn btn-outline-primary" href="<?= e(url('attendance/create.php')) ?>"><i class="bi bi-calendar-plus me-2"></i>Record Attendance</a>
             </div>
         </section>
     </div>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
-

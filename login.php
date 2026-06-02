@@ -49,12 +49,15 @@ $pageTitle = 'Login';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="<?= e(url('assets/css/styles.css')) ?>" rel="stylesheet">
 </head>
 <body>
 <main class="auth-page">
     <section class="auth-card">
-        <h1 class="h4 mb-3">School Management System</h1>
+        <div class="auth-mark mb-3"><i class="bi bi-mortarboard"></i></div>
+        <h1 class="h4 mb-1">School Management System</h1>
+        <p class="text-muted mb-4">Sign in to manage school operations.</p>
         <?php require __DIR__ . '/includes/flash.php'; ?>
         <form method="post" data-client-validate novalidate>
             <div class="mb-3">
@@ -66,7 +69,7 @@ $pageTitle = 'Login';
                 <label class="form-label" for="password">Password</label>
                 <div class="input-group">
                     <input class="form-control" id="password" name="password" type="password" required>
-                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password">Show</button>
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password" aria-label="Show password"><i class="bi bi-eye"></i></button>
                 </div>
                 <div class="invalid-feedback">Password is required.</div>
             </div>
@@ -74,7 +77,7 @@ $pageTitle = 'Login';
                 <input class="form-check-input" type="checkbox" id="remember" name="remember" <?= $rememberedUsername ? 'checked' : '' ?>>
                 <label class="form-check-label" for="remember">Remember username</label>
             </div>
-            <button class="btn btn-primary w-100" type="submit">Login</button>
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
             <a class="btn btn-link w-100 mt-2" href="<?= e(url('register.php')) ?>">Create account</a>
         </form>
     </section>
@@ -83,4 +86,3 @@ $pageTitle = 'Login';
 <script src="<?= e(url('assets/js/app.js')) ?>"></script>
 </body>
 </html>
-

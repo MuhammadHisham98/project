@@ -34,12 +34,15 @@ if (is_post()) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="<?= e(url('assets/css/styles.css')) ?>" rel="stylesheet">
 </head>
 <body>
 <main class="auth-page">
     <section class="auth-card">
-        <h1 class="h4 mb-3">Create Account</h1>
+        <div class="auth-mark mb-3"><i class="bi bi-person-plus"></i></div>
+        <h1 class="h4 mb-1">Create Account</h1>
+        <p class="text-muted mb-4">Create a staff account for system access.</p>
         <?php require __DIR__ . '/includes/flash.php'; ?>
         <form method="post" data-client-validate novalidate>
             <div class="mb-3">
@@ -58,10 +61,10 @@ if (is_post()) {
                 <label class="form-label" for="password">Password</label>
                 <div class="input-group">
                     <input class="form-control" id="password" name="password" type="password" minlength="6" required>
-                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password">Show</button>
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password" aria-label="Show password"><i class="bi bi-eye"></i></button>
                 </div>
             </div>
-            <button class="btn btn-primary w-100" type="submit">Register</button>
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-person-check me-2"></i>Register</button>
             <a class="btn btn-link w-100 mt-2" href="<?= e(url('login.php')) ?>">Back to login</a>
         </form>
     </section>
@@ -70,4 +73,3 @@ if (is_post()) {
 <script src="<?= e(url('assets/js/app.js')) ?>"></script>
 </body>
 </html>
-

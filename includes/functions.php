@@ -62,7 +62,9 @@ function require_admin(): void
     require_login();
     if (!is_admin()) {
         http_response_code(403);
-        exit('Forbidden');
+        $pageTitle = 'Access Denied';
+        require dirname(__DIR__) . '/errors/403.php';
+        exit;
     }
 }
 
@@ -111,4 +113,3 @@ function selected($actual, $expected): string
 {
     return (string) $actual === (string) $expected ? 'selected' : '';
 }
-

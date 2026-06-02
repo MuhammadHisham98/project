@@ -386,8 +386,23 @@ textarea.form-control {
 
 .btn {
     border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     font-weight: 700;
+    line-height: 1;
     min-height: 42px;
+    padding: 0 16px;
+    vertical-align: middle;
+}
+
+.btn-sm {
+    border-radius: 13px;
+    font-size: 0.875rem;
+    line-height: 1;
+    min-height: 40px;
+    padding: 0 12px;
 }
 
 .btn-primary {

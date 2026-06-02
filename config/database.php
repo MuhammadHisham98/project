@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-$dbHost = 'localhost';
+$dbHost = '127.0.0.1';
 $dbName = 'school_management_system';
 $dbUser = 'root';
 $dbPass = '';
